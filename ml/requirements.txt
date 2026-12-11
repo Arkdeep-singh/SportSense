@@ -1,0 +1,10 @@
+# ML training pipeline (python -m ml.train / python -m ml.publish). Same versions as the backend,
+# because the backend loads the saved artifacts.
+pandas>=2.2
+numpy>=2.1
+scikit-learn==1.10.0
+joblib>=1.4
+pyarrow>=18
+pydantic-settings>=2.6
+firebase-admin>=6.6
+pytest>=8.3

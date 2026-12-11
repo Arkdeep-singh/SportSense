@@ -1,0 +1,1268 @@
+{
+  "run_id": "20261210-dad408b1",
+  "trained_at": "2026-12-10T22:50:41+00:00",
+  "feature_version": "1.0.0",
+  "features": [
+    "games_before",
+    "pts_l3",
+    "pts_l5",
+    "pts_l10",
+    "pts_season",
+    "reb_l3",
+    "reb_l5",
+    "reb_l10",
+    "reb_season",
+    "ast_l3",
+    "ast_l5",
+    "ast_l10",
+    "ast_season",
+    "min_l3",
+    "min_l5",
+    "min_l10",
+    "min_season",
+    "fga_l3",
+    "fga_l5",
+    "fga_l10",
+    "fga_season",
+    "fg3a_l3",
+    "fg3a_l5",
+    "fg3a_l10",
+    "fg3a_season",
+    "fta_l3",
+    "fta_l5",
+    "fta_l10",
+    "fta_season",
+    "tov_l3",
+    "tov_l5",
+    "tov_l10",
+    "tov_season",
+    "oreb_l3",
+    "oreb_l5",
+    "oreb_l10",
+    "oreb_season",
+    "dreb_l3",
+    "dreb_l5",
+    "dreb_l10",
+    "dreb_season",
+    "stl_l3",
+    "stl_l5",
+    "stl_l10",
+    "stl_season",
+    "blk_l3",
+    "blk_l5",
+    "blk_l10",
+    "blk_season",
+    "pts_std_l10",
+    "reb_std_l10",
+    "ast_std_l10",
+    "min_std_l10",
+    "pts_last",
+    "reb_last",
+    "ast_last",
+    "min_last",
+    "fg_pct_season",
+    "fg3_pct_season",
+    "ft_pct_season",
+    "ts_pct_l10",
+    "usage_per_min_l10",
+    "pts_per_min_l10",
+    "reb_per_min_l10",
+    "ast_per_min_l10",
+    "min_trend",
+    "pts_trend",
+    "rest_days",
+    "back_to_back",
+    "home",
+    "prev_pts",
+    "prev_reb",
+    "prev_ast",
+    "prev_min",
+    "prev_gp",
+    "prev_usg_pct",
+    "prev_ts_pct",
+    "prev_ast_pct",
+    "prev_reb_pct",
+    "opp_pts_allowed",
+    "opp_reb_allowed",
+    "opp_ast_allowed",
+    "opp_fg3a_allowed",
+    "opp_pace",
+    "opp_pts_allowed_l10",
+    "opp_games_before"
+  ],
+  "train_seasons": [
+    "2022-23",
+    "2023-24"
+  ],
+  "test_season": "2024-25",
+  "validation": {
+    "season": "2023-24",
+    "from_date": "2024-03-01",
+    "fraction": 0.3
+  },
+  "min_prior_games": 5,
+  "sklearn_version": "1.10.0",
+  "counts": {
+    "fit": 39710,
+    "validation": 7186,
+    "train": 46896,
+    "test": 23532,
+    "test_players": 534,
+    "by_season": {
+      "2022-23": 23274,
+      "2023-24": 23622,
+      "2024-25": 23532
+    }
+  },
+  "data_snapshot": {
+    "source": "Firestore (player_gamelogs, games, indexes/players_*)",
+    "fetched_at": "2026-12-10T22:49:23+00:00",
+    "firestore_reads": 5373,
+    "rows": {
+      "player_games": 78601,
+      "team_games": 7380,
+      "player_seasons": 1680
+    }
+  },
+  "targets": {
+    "pts": {
+      "model_id": "pts-ridge-fv1.0.0-20261210-dad408b1",
+      "selected_algorithm": "ridge",
+      "selected_kind": "model",
+      "selection_rule": "lowest MAE on the chronological validation window (2023-24, last 30% by date)",
+      "params": {
+        "alpha": 1.0
+      },
+      "test_metrics": {
+        "mae": 4.598,
+        "rmse": 6.0253,
+        "r2": 0.532,
+        "bias": -0.2109,
+        "n": 23532
+      },
+      "baseline_test_metrics": {
+        "season_average_baseline": {
+          "mae": 4.7102,
+          "rmse": 6.204,
+          "r2": 0.5039,
+          "bias": -0.5498,
+          "n": 23532
+        },
+        "last10_average_baseline": {
+          "mae": 4.7191,
+          "rmse": 6.2072,
+          "r2": 0.5034,
+          "bias": -0.2154,
+          "n": 23532
+        }
+      },
+      "best_baseline": {
+        "algorithm": "season_average_baseline",
+        "mae": 4.7102,
+        "rmse": 6.204,
+        "r2": 0.5039,
+        "bias": -0.5498,
+        "n": 23532
+      },
+      "mae_improvement_vs_best_baseline_pct": 2.38,
+      "comparison": [
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 1.0
+          },
+          "validation": {
+            "mae": 4.5691,
+            "rmse": 6.0131,
+            "r2": 0.54,
+            "bias": -0.1288,
+            "n": 7186
+          },
+          "test": {
+            "mae": 4.598,
+            "rmse": 6.0253,
+            "r2": 0.532,
+            "bias": -0.2109,
+            "n": 23532
+          },
+          "selected": true
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 4.5948,
+            "rmse": 6.0069,
+            "r2": 0.5409,
+            "bias": -0.0808,
+            "n": 7186
+          },
+          "test": {
+            "mae": 4.624,
+            "rmse": 6.0289,
+            "r2": 0.5315,
+            "bias": -0.0387,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 700,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 100
+          },
+          "validation": {
+            "mae": 4.6041,
+            "rmse": 6.0285,
+            "r2": 0.5376,
+            "bias": -0.0647,
+            "n": 7186
+          },
+          "test": {
+            "mae": 4.619,
+            "rmse": 6.0464,
+            "r2": 0.5288,
+            "bias": -0.151,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "season_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "pts_season",
+            "fallback_column": "prev_pts"
+          },
+          "validation": {
+            "mae": 4.7908,
+            "rmse": 6.3212,
+            "r2": 0.4916,
+            "bias": -0.6315,
+            "n": 7186
+          },
+          "test": {
+            "mae": 4.7102,
+            "rmse": 6.204,
+            "r2": 0.5039,
+            "bias": -0.5498,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "last10_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "pts_l10",
+            "fallback_column": "prev_pts"
+          },
+          "validation": {
+            "mae": 4.6805,
+            "rmse": 6.1859,
+            "r2": 0.5131,
+            "bias": -0.3404,
+            "n": 7186
+          },
+          "test": {
+            "mae": 4.7191,
+            "rmse": 6.2072,
+            "r2": 0.5034,
+            "bias": -0.2154,
+            "n": 23532
+          },
+          "selected": false
+        }
+      ],
+      "interval": {
+        "level": 0.8,
+        "residual_low": -6.462,
+        "residual_high": 7.985,
+        "test_coverage": 0.7964
+      },
+      "feature_importance": [
+        {
+          "feature": "pts_season",
+          "mae_increase": 0.6597
+        },
+        {
+          "feature": "pts_l5",
+          "mae_increase": 0.4928
+        },
+        {
+          "feature": "fga_l10",
+          "mae_increase": 0.3357
+        },
+        {
+          "feature": "min_season",
+          "mae_increase": 0.2139
+        },
+        {
+          "feature": "min_l10",
+          "mae_increase": 0.0883
+        },
+        {
+          "feature": "min_last",
+          "mae_increase": 0.0832
+        },
+        {
+          "feature": "min_l3",
+          "mae_increase": 0.0819
+        },
+        {
+          "feature": "fg3a_season",
+          "mae_increase": 0.0521
+        },
+        {
+          "feature": "fga_l3",
+          "mae_increase": 0.0504
+        },
+        {
+          "feature": "prev_pts",
+          "mae_increase": 0.0412
+        },
+        {
+          "feature": "fga_l5",
+          "mae_increase": 0.0385
+        },
+        {
+          "feature": "fta_l10",
+          "mae_increase": 0.0373
+        },
+        {
+          "feature": "prev_reb",
+          "mae_increase": 0.033
+        },
+        {
+          "feature": "pts_trend",
+          "mae_increase": 0.0271
+        },
+        {
+          "feature": "fg3a_l10",
+          "mae_increase": 0.0257
+        }
+      ],
+      "artifact": {
+        "file": "pts-ridge-fv1.0.0-20261210-dad408b1.joblib",
+        "sha256": "ff857d741f4a37e19015a3f2de68b0fea0091bf733e1c43a7c5037ef1551419b",
+        "bytes": 6450
+      },
+      "all_validation_results": [
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 1.0
+          },
+          "validation": {
+            "mae": 4.5691,
+            "rmse": 6.0131,
+            "r2": 0.54,
+            "bias": -0.1288,
+            "n": 7186
+          },
+          "fit_seconds": 0.5
+        },
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 10.0
+          },
+          "validation": {
+            "mae": 4.5694,
+            "rmse": 6.0134,
+            "r2": 0.5399,
+            "bias": -0.1294,
+            "n": 7186
+          },
+          "fit_seconds": 0.4
+        },
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 100.0
+          },
+          "validation": {
+            "mae": 4.571,
+            "rmse": 6.0151,
+            "r2": 0.5396,
+            "bias": -0.1322,
+            "n": 7186
+          },
+          "fit_seconds": 0.4
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": 12,
+            "min_samples_leaf": 20
+          },
+          "validation": {
+            "mae": 4.6022,
+            "rmse": 6.0046,
+            "r2": 0.5413,
+            "bias": -0.0264,
+            "n": 7186
+          },
+          "fit_seconds": 4.7
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 4.5948,
+            "rmse": 6.0069,
+            "r2": 0.5409,
+            "bias": -0.0808,
+            "n": 7186
+          },
+          "fit_seconds": 4.2
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 400,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 4.61,
+            "rmse": 6.0552,
+            "r2": 0.5335,
+            "bias": -0.0845,
+            "n": 7186
+          },
+          "fit_seconds": 1.9
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 700,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 100
+          },
+          "validation": {
+            "mae": 4.6041,
+            "rmse": 6.0285,
+            "r2": 0.5376,
+            "bias": -0.0647,
+            "n": 7186
+          },
+          "fit_seconds": 2.2
+        },
+        {
+          "algorithm": "season_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "pts_season",
+            "fallback_column": "prev_pts"
+          },
+          "validation": {
+            "mae": 4.7908,
+            "rmse": 6.3212,
+            "r2": 0.4916,
+            "bias": -0.6315,
+            "n": 7186
+          },
+          "fit_seconds": 0.0
+        },
+        {
+          "algorithm": "last10_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "pts_l10",
+            "fallback_column": "prev_pts"
+          },
+          "validation": {
+            "mae": 4.6805,
+            "rmse": 6.1859,
+            "r2": 0.5131,
+            "bias": -0.3404,
+            "n": 7186
+          },
+          "fit_seconds": 0.0
+        }
+      ]
+    },
+    "reb": {
+      "model_id": "reb-ridge-fv1.0.0-20261210-dad408b1",
+      "selected_algorithm": "ridge",
+      "selected_kind": "model",
+      "selection_rule": "lowest MAE on the chronological validation window (2023-24, last 30% by date)",
+      "params": {
+        "alpha": 1.0
+      },
+      "test_metrics": {
+        "mae": 1.9174,
+        "rmse": 2.5314,
+        "r2": 0.4698,
+        "bias": -0.062,
+        "n": 23532
+      },
+      "baseline_test_metrics": {
+        "season_average_baseline": {
+          "mae": 1.9538,
+          "rmse": 2.5958,
+          "r2": 0.4425,
+          "bias": -0.1425,
+          "n": 23532
+        },
+        "last10_average_baseline": {
+          "mae": 1.9676,
+          "rmse": 2.6035,
+          "r2": 0.4392,
+          "bias": -0.0634,
+          "n": 23532
+        }
+      },
+      "best_baseline": {
+        "algorithm": "season_average_baseline",
+        "mae": 1.9538,
+        "rmse": 2.5958,
+        "r2": 0.4425,
+        "bias": -0.1425,
+        "n": 23532
+      },
+      "mae_improvement_vs_best_baseline_pct": 1.86,
+      "comparison": [
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 1.0
+          },
+          "validation": {
+            "mae": 1.9018,
+            "rmse": 2.5398,
+            "r2": 0.4841,
+            "bias": -0.0326,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.9174,
+            "rmse": 2.5314,
+            "r2": 0.4698,
+            "bias": -0.062,
+            "n": 23532
+          },
+          "selected": true
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": 12,
+            "min_samples_leaf": 20
+          },
+          "validation": {
+            "mae": 1.9095,
+            "rmse": 2.5496,
+            "r2": 0.4801,
+            "bias": -0.0716,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.9259,
+            "rmse": 2.532,
+            "r2": 0.4696,
+            "bias": -0.0137,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 700,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 100
+          },
+          "validation": {
+            "mae": 1.9114,
+            "rmse": 2.555,
+            "r2": 0.4779,
+            "bias": -0.0594,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.9156,
+            "rmse": 2.5336,
+            "r2": 0.4689,
+            "bias": -0.0862,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "season_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "reb_season",
+            "fallback_column": "prev_reb"
+          },
+          "validation": {
+            "mae": 1.9633,
+            "rmse": 2.6507,
+            "r2": 0.4381,
+            "bias": -0.2624,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.9538,
+            "rmse": 2.5958,
+            "r2": 0.4425,
+            "bias": -0.1425,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "last10_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "reb_l10",
+            "fallback_column": "prev_reb"
+          },
+          "validation": {
+            "mae": 1.9403,
+            "rmse": 2.6117,
+            "r2": 0.4545,
+            "bias": -0.0938,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.9676,
+            "rmse": 2.6035,
+            "r2": 0.4392,
+            "bias": -0.0634,
+            "n": 23532
+          },
+          "selected": false
+        }
+      ],
+      "interval": {
+        "level": 0.8,
+        "residual_low": -2.656,
+        "residual_high": 3.21,
+        "test_coverage": 0.7868
+      },
+      "feature_importance": [
+        {
+          "feature": "min_season",
+          "mae_increase": 0.179
+        },
+        {
+          "feature": "dreb_season",
+          "mae_increase": 0.1493
+        },
+        {
+          "feature": "reb_season",
+          "mae_increase": 0.123
+        },
+        {
+          "feature": "oreb_season",
+          "mae_increase": 0.0305
+        },
+        {
+          "feature": "dreb_l10",
+          "mae_increase": 0.0234
+        },
+        {
+          "feature": "min_last",
+          "mae_increase": 0.0231
+        },
+        {
+          "feature": "reb_l10",
+          "mae_increase": 0.0206
+        },
+        {
+          "feature": "reb_per_min_l10",
+          "mae_increase": 0.0179
+        },
+        {
+          "feature": "fg3a_season",
+          "mae_increase": 0.0142
+        },
+        {
+          "feature": "ast_l10",
+          "mae_increase": 0.0136
+        },
+        {
+          "feature": "prev_ast",
+          "mae_increase": 0.0093
+        },
+        {
+          "feature": "fga_season",
+          "mae_increase": 0.0092
+        },
+        {
+          "feature": "min_l3",
+          "mae_increase": 0.0085
+        },
+        {
+          "feature": "prev_pts",
+          "mae_increase": 0.008
+        },
+        {
+          "feature": "min_l10",
+          "mae_increase": 0.0071
+        }
+      ],
+      "artifact": {
+        "file": "reb-ridge-fv1.0.0-20261210-dad408b1.joblib",
+        "sha256": "e918ee03f658762f7f8e6d6e1d289601c4bbfa254198d849303a525692aee55d",
+        "bytes": 6451
+      },
+      "all_validation_results": [
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 1.0
+          },
+          "validation": {
+            "mae": 1.9018,
+            "rmse": 2.5398,
+            "r2": 0.4841,
+            "bias": -0.0326,
+            "n": 7186
+          },
+          "fit_seconds": 0.3
+        },
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 10.0
+          },
+          "validation": {
+            "mae": 1.9018,
+            "rmse": 2.5398,
+            "r2": 0.4841,
+            "bias": -0.0327,
+            "n": 7186
+          },
+          "fit_seconds": 0.3
+        },
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 100.0
+          },
+          "validation": {
+            "mae": 1.9018,
+            "rmse": 2.5402,
+            "r2": 0.484,
+            "bias": -0.0332,
+            "n": 7186
+          },
+          "fit_seconds": 0.3
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": 12,
+            "min_samples_leaf": 20
+          },
+          "validation": {
+            "mae": 1.9095,
+            "rmse": 2.5496,
+            "r2": 0.4801,
+            "bias": -0.0716,
+            "n": 7186
+          },
+          "fit_seconds": 4.6
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 1.9099,
+            "rmse": 2.5518,
+            "r2": 0.4792,
+            "bias": -0.093,
+            "n": 7186
+          },
+          "fit_seconds": 4.2
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 400,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 1.9238,
+            "rmse": 2.567,
+            "r2": 0.473,
+            "bias": -0.0457,
+            "n": 7186
+          },
+          "fit_seconds": 1.7
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 700,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 100
+          },
+          "validation": {
+            "mae": 1.9114,
+            "rmse": 2.555,
+            "r2": 0.4779,
+            "bias": -0.0594,
+            "n": 7186
+          },
+          "fit_seconds": 2.0
+        },
+        {
+          "algorithm": "season_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "reb_season",
+            "fallback_column": "prev_reb"
+          },
+          "validation": {
+            "mae": 1.9633,
+            "rmse": 2.6507,
+            "r2": 0.4381,
+            "bias": -0.2624,
+            "n": 7186
+          },
+          "fit_seconds": 0.0
+        },
+        {
+          "algorithm": "last10_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "reb_l10",
+            "fallback_column": "prev_reb"
+          },
+          "validation": {
+            "mae": 1.9403,
+            "rmse": 2.6117,
+            "r2": 0.4545,
+            "bias": -0.0938,
+            "n": 7186
+          },
+          "fit_seconds": 0.0
+        }
+      ]
+    },
+    "ast": {
+      "model_id": "ast-ridge-fv1.0.0-20261210-dad408b1",
+      "selected_algorithm": "ridge",
+      "selected_kind": "model",
+      "selection_rule": "lowest MAE on the chronological validation window (2023-24, last 30% by date)",
+      "params": {
+        "alpha": 10.0
+      },
+      "test_metrics": {
+        "mae": 1.3523,
+        "rmse": 1.8276,
+        "r2": 0.5214,
+        "bias": 0.0324,
+        "n": 23532
+      },
+      "baseline_test_metrics": {
+        "season_average_baseline": {
+          "mae": 1.3634,
+          "rmse": 1.8692,
+          "r2": 0.4993,
+          "bias": -0.1434,
+          "n": 23532
+        },
+        "last10_average_baseline": {
+          "mae": 1.3772,
+          "rmse": 1.8799,
+          "r2": 0.4936,
+          "bias": -0.0603,
+          "n": 23532
+        }
+      },
+      "best_baseline": {
+        "algorithm": "season_average_baseline",
+        "mae": 1.3634,
+        "rmse": 1.8692,
+        "r2": 0.4993,
+        "bias": -0.1434,
+        "n": 23532
+      },
+      "mae_improvement_vs_best_baseline_pct": 0.81,
+      "comparison": [
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 10.0
+          },
+          "validation": {
+            "mae": 1.3696,
+            "rmse": 1.8663,
+            "r2": 0.5217,
+            "bias": 0.0156,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.3523,
+            "rmse": 1.8276,
+            "r2": 0.5214,
+            "bias": 0.0324,
+            "n": 23532
+          },
+          "selected": true
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 1.3704,
+            "rmse": 1.8658,
+            "r2": 0.5219,
+            "bias": -0.0267,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.3564,
+            "rmse": 1.8319,
+            "r2": 0.5191,
+            "bias": 0.0125,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 700,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 100
+          },
+          "validation": {
+            "mae": 1.3785,
+            "rmse": 1.8762,
+            "r2": 0.5166,
+            "bias": 0.0325,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.3532,
+            "rmse": 1.8297,
+            "r2": 0.5203,
+            "bias": 0.0271,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "season_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "ast_season",
+            "fallback_column": "prev_ast"
+          },
+          "validation": {
+            "mae": 1.3995,
+            "rmse": 1.9462,
+            "r2": 0.4798,
+            "bias": -0.1991,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.3634,
+            "rmse": 1.8692,
+            "r2": 0.4993,
+            "bias": -0.1434,
+            "n": 23532
+          },
+          "selected": false
+        },
+        {
+          "algorithm": "last10_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "ast_l10",
+            "fallback_column": "prev_ast"
+          },
+          "validation": {
+            "mae": 1.3905,
+            "rmse": 1.919,
+            "r2": 0.4943,
+            "bias": -0.081,
+            "n": 7186
+          },
+          "test": {
+            "mae": 1.3772,
+            "rmse": 1.8799,
+            "r2": 0.4936,
+            "bias": -0.0603,
+            "n": 23532
+          },
+          "selected": false
+        }
+      ],
+      "interval": {
+        "level": 0.8,
+        "residual_low": -1.926,
+        "residual_high": 2.343,
+        "test_coverage": 0.8016
+      },
+      "feature_importance": [
+        {
+          "feature": "ast_season",
+          "mae_increase": 0.374
+        },
+        {
+          "feature": "ast_l10",
+          "mae_increase": 0.1448
+        },
+        {
+          "feature": "fga_l3",
+          "mae_increase": 0.0344
+        },
+        {
+          "feature": "usage_per_min_l10",
+          "mae_increase": 0.0181
+        },
+        {
+          "feature": "min_last",
+          "mae_increase": 0.016
+        },
+        {
+          "feature": "pts_l10",
+          "mae_increase": 0.0152
+        },
+        {
+          "feature": "min_season",
+          "mae_increase": 0.0146
+        },
+        {
+          "feature": "ast_per_min_l10",
+          "mae_increase": 0.0117
+        },
+        {
+          "feature": "prev_ast_pct",
+          "mae_increase": 0.0107
+        },
+        {
+          "feature": "ast_l5",
+          "mae_increase": 0.0088
+        },
+        {
+          "feature": "fg3a_l5",
+          "mae_increase": 0.0068
+        },
+        {
+          "feature": "fg3a_season",
+          "mae_increase": 0.0059
+        },
+        {
+          "feature": "ast_last",
+          "mae_increase": 0.0046
+        },
+        {
+          "feature": "fg3a_l3",
+          "mae_increase": 0.0046
+        },
+        {
+          "feature": "prev_reb",
+          "mae_increase": 0.0045
+        }
+      ],
+      "artifact": {
+        "file": "ast-ridge-fv1.0.0-20261210-dad408b1.joblib",
+        "sha256": "2e603071ac0bb8a2d324f3afb9b793a518e74ebf4f2d1feb70d107fd6ee1983e",
+        "bytes": 6446
+      },
+      "all_validation_results": [
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 1.0
+          },
+          "validation": {
+            "mae": 1.3697,
+            "rmse": 1.8663,
+            "r2": 0.5216,
+            "bias": 0.0157,
+            "n": 7186
+          },
+          "fit_seconds": 0.3
+        },
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 10.0
+          },
+          "validation": {
+            "mae": 1.3696,
+            "rmse": 1.8663,
+            "r2": 0.5217,
+            "bias": 0.0156,
+            "n": 7186
+          },
+          "fit_seconds": 0.3
+        },
+        {
+          "algorithm": "ridge",
+          "kind": "model",
+          "params": {
+            "alpha": 100.0
+          },
+          "validation": {
+            "mae": 1.3696,
+            "rmse": 1.866,
+            "r2": 0.5218,
+            "bias": 0.0147,
+            "n": 7186
+          },
+          "fit_seconds": 0.3
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": 12,
+            "min_samples_leaf": 20
+          },
+          "validation": {
+            "mae": 1.3719,
+            "rmse": 1.8656,
+            "r2": 0.522,
+            "bias": -0.0062,
+            "n": 7186
+          },
+          "fit_seconds": 4.7
+        },
+        {
+          "algorithm": "random_forest",
+          "kind": "model",
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 1.3704,
+            "rmse": 1.8658,
+            "r2": 0.5219,
+            "bias": -0.0267,
+            "n": 7186
+          },
+          "fit_seconds": 4.1
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.05,
+            "max_iter": 400,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 50
+          },
+          "validation": {
+            "mae": 1.3845,
+            "rmse": 1.8853,
+            "r2": 0.5119,
+            "bias": 0.0315,
+            "n": 7186
+          },
+          "fit_seconds": 1.7
+        },
+        {
+          "algorithm": "hist_gradient_boosting",
+          "kind": "model",
+          "params": {
+            "learning_rate": 0.03,
+            "max_iter": 700,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 100
+          },
+          "validation": {
+            "mae": 1.3785,
+            "rmse": 1.8762,
+            "r2": 0.5166,
+            "bias": 0.0325,
+            "n": 7186
+          },
+          "fit_seconds": 2.0
+        },
+        {
+          "algorithm": "season_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "ast_season",
+            "fallback_column": "prev_ast"
+          },
+          "validation": {
+            "mae": 1.3995,
+            "rmse": 1.9462,
+            "r2": 0.4798,
+            "bias": -0.1991,
+            "n": 7186
+          },
+          "fit_seconds": 0.0
+        },
+        {
+          "algorithm": "last10_average_baseline",
+          "kind": "baseline",
+          "params": {
+            "column": "ast_l10",
+            "fallback_column": "prev_ast"
+          },
+          "validation": {
+            "mae": 1.3905,
+            "rmse": 1.919,
+            "r2": 0.4943,
+            "bias": -0.081,
+            "n": 7186
+          },
+          "fit_seconds": 0.0
+        }
+      ]
+    }
+  },
+  "backtest_file": "backtest-20261210-dad408b1.parquet",
+  "duration_seconds": 76.7
+}

@@ -1,0 +1,41 @@
+# ---- Secrets (never commit) ----
+.env
+.env.*
+!.env.example
+.secrets/
+**/.secrets/
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# ---- Data & ML artifacts (reproducible from pipeline) ----
+data/raw/
+data/processed/
+ml/artifacts/*.joblib
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.log
+
+# ML: local data snapshot, candidate models and publish cache (reproducible from Firestore)
+ml/data/
+ml/artifacts/candidates/
+ml/artifacts/publish_manifest.json

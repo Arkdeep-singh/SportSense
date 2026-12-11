@@ -1,0 +1,7 @@
+# Data pipeline (kept separate from the backend app)
+nba_api>=1.7
+pandas>=2.2
+numpy>=2.1
+pyarrow>=18
+pydantic-settings>=2.6
+firebase-admin>=6.6

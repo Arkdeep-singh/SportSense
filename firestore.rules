@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// All data access goes through the FastAPI backend (Firebase Admin SDK bypasses these rules).
+// Browsers get no direct Firestore access: analytics data, users/ profiles and everything else.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
